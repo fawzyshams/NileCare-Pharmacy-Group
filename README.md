@@ -178,9 +178,13 @@ nilecare-pharmacy-analytics/
 ## Future Work
 
 - **Churn prediction:** a classification model to rank customers by probability of lapsing, built from data before a cutoff date to avoid leakage.
-- **Demand forecasting:** monthly sales by category and branch with Ramadan and Eid effects, to set better reorder levels.
+- **Demand forecasting:** monthly sales by category and branch with Ramadan and Eid effects, to set better reorder levels. ✅ Done — see demand-forecasting/
 - **Scenario simulation:** price changes for imported items and budget reallocation across marketing channels.
 - **Customer segmentation:** RFM scoring with clustering.
+
+## 🔮 Demand Forecasting (New)
+
+An end-to-end machine-learning extension of this project lives in [`demand-forecasting/`](demand-forecasting/): a Jupyter notebook that builds weekly demand features (calendar, lags, rolling means, Ramadan/Eid and post-devaluation flags), compares baselines, SARIMAX and ML models (best: Ridge, ~3.7% MAPE on the held-out last 10 weeks), saves the trained model with joblib, and forecasts the next 8 weeks of demand (~17,565 units). Open the notebook and run only its final section to re-forecast from the saved model without retraining.
 
 ## Author 
 
