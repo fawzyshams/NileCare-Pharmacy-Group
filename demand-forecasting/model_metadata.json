@@ -1,0 +1,29 @@
+{
+  "model_name": "Ridge regression",
+  "artifact": "demand_forecast_model.joblib",
+  "artifact_size_kb": 4.6,
+  "target": "Total chain weekly demand (units sold), consecutive 7-day blocks anchored on 2023-01-01",
+  "trained_on": "104 weeks, 2023-01-01 to 2024-12-22",
+  "test_period": "2024-10-20 to 2024-12-22 (last 10 weeks held out)",
+  "test_metrics": {
+    "MAE": 77.723,
+    "RMSE": 87.465,
+    "MAPE %": 3.717
+  },
+  "feature_cols": [
+    "trend",
+    "month",
+    "woy_sin",
+    "woy_cos",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "lag_8",
+    "roll_4",
+    "roll_8",
+    "ramadan_share",
+    "eid_share",
+    "post_devaluation"
+  ]
+}
