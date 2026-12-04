@@ -1,0 +1,88 @@
+{
+  "model_name": "Ridge regression",
+  "artifact": "category_forecast_models.joblib",
+  "artifact_size_kb": 30.6,
+  "target": "Weekly demand (units sold) per category, consecutive 7-day blocks anchored on 2023-01-01",
+  "categories": [
+    "Cold & Flu",
+    "Antibiotics",
+    "Skin & Dermatology",
+    "Digestive & GI",
+    "Pain Relief",
+    "Vitamins & Supplements",
+    "Baby & Mother Care",
+    "First Aid"
+  ],
+  "inclusion_rule": "top 8 of 15 categories by total units AND mean weekly demand >= 100 units AND no zero-demand weeks AND coefficient of variation <= 0.50",
+  "trained_on": "104 weeks, 2023-01-01 to 2024-12-22",
+  "test_period": "2024-10-20 to 2024-12-22 (last 10 weeks held out)",
+  "forecast_horizon_weeks": 4,
+  "per_category_test_metrics": {
+    "Cold & Flu": {
+      "MAE": 23.941,
+      "RMSE": 28.561,
+      "MAPE %": 5.95
+    },
+    "Antibiotics": {
+      "MAE": 18.252,
+      "RMSE": 22.819,
+      "MAPE %": 6.758
+    },
+    "Skin & Dermatology": {
+      "MAE": 16.24,
+      "RMSE": 20.893,
+      "MAPE %": 12.405
+    },
+    "Digestive & GI": {
+      "MAE": 14.327,
+      "RMSE": 19.77,
+      "MAPE %": 9.024
+    },
+    "Pain Relief": {
+      "MAE": 20.55,
+      "RMSE": 23.051,
+      "MAPE %": 9.923
+    },
+    "Vitamins & Supplements": {
+      "MAE": 15.048,
+      "RMSE": 18.842,
+      "MAPE %": 8.35
+    },
+    "Baby & Mother Care": {
+      "MAE": 13.442,
+      "RMSE": 16.609,
+      "MAPE %": 11.912
+    },
+    "First Aid": {
+      "MAE": 11.249,
+      "RMSE": 14.47,
+      "MAPE %": 12.095
+    }
+  },
+  "per_category_forecast_4wk_total": {
+    "Cold & Flu": 1729,
+    "Antibiotics": 1148,
+    "Skin & Dermatology": 533,
+    "Digestive & GI": 705,
+    "Pain Relief": 725,
+    "Vitamins & Supplements": 886,
+    "Baby & Mother Care": 457,
+    "First Aid": 334
+  },
+  "feature_cols": [
+    "trend",
+    "month",
+    "woy_sin",
+    "woy_cos",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "lag_8",
+    "roll_4",
+    "roll_8",
+    "ramadan_share",
+    "eid_share",
+    "post_devaluation"
+  ]
+}
